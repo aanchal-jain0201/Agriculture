@@ -17,10 +17,18 @@ app.secret_key = os.environ.get("SESSION_SECRET", "default-secret-key")
 
 # Sample data structure
 SAMPLE_DATA = {
-    'Year': [2018, 2019, 2020, 2021, 2022],
-    'Crop': ['Wheat', 'Wheat', 'Wheat', 'Wheat', 'Wheat'],
-    'Yield': [2.5, 2.8, 2.6, 3.0, 2.9],
-    'Rainfall': [800, 900, 750, 1000, 850]
+    'Year': [2020, 2020, 2020, 2020, 2020,
+             2021, 2021, 2021, 2021, 2021,
+             2022, 2022, 2022, 2022, 2022],
+    'Crop': ['Wheat', 'Rice', 'Corn', 'Soybeans', 'Cotton',
+             'Wheat', 'Rice', 'Corn', 'Soybeans', 'Cotton',
+             'Wheat', 'Rice', 'Corn', 'Soybeans', 'Cotton'],
+    'Yield': [2.6, 3.1, 4.6, 3.3, 2.3,
+              3.0, 3.5, 5.0, 3.6, 2.6,
+              2.9, 3.3, 4.9, 3.5, 2.5],
+    'Rainfall': [750, 1150, 850, 880, 680,
+                 1000, 1400, 1100, 950, 750,
+                 850, 1250, 1000, 920, 720]
 }
 
 @app.route('/')
