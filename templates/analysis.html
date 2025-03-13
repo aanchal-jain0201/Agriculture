@@ -2,60 +2,110 @@
 
 {% block content %}
 <div class="row">
-    <div class="col-12">
-        <h2 class="mb-4">Analysis Results</h2>
+    <div class="col-12 mb-4">
+        <h2 class="text-center">
+            <i class="bi bi-clipboard-data me-2"></i>
+            Analysis Results
+        </h2>
     </div>
 </div>
 
 <div class="row">
     <div class="col-md-4">
-        <div class="card">
-            <div class="card-header">
-                <h5>Statistical Summary</h5>
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-primary bg-gradient text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-bar-chart-line me-2"></i>
+                    Statistical Summary
+                </h5>
             </div>
             <div class="card-body">
                 <ul class="list-group list-group-flush">
-                    <li class="list-group-item">Total Records: {{ stats.total_records }}</li>
-                    <li class="list-group-item">Average Yield: {{ stats.avg_yield }} tons/hectare</li>
-                    <li class="list-group-item">Maximum Yield: {{ stats.max_yield }} tons/hectare</li>
-                    <li class="list-group-item">Minimum Yield: {{ stats.min_yield }} tons/hectare</li>
-                    <li class="list-group-item">Rainfall-Yield Correlation: {{ stats.correlation }}</li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-calculator me-2"></i>Total Records</span>
+                        <span class="badge bg-primary rounded-pill">{{ stats.total_records }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-arrow-up-right me-2"></i>Average Yield</span>
+                        <span class="badge bg-success rounded-pill">{{ stats.avg_yield }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-arrow-up me-2"></i>Maximum Yield</span>
+                        <span class="badge bg-info rounded-pill">{{ stats.max_yield }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-arrow-down me-2"></i>Minimum Yield</span>
+                        <span class="badge bg-warning rounded-pill">{{ stats.min_yield }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-cloud-rain me-2"></i>Rainfall Correlation</span>
+                        <span class="badge bg-primary rounded-pill">{{ stats.correlation }}</span>
+                    </li>
                 </ul>
             </div>
         </div>
     </div>
 
     <div class="col-md-8">
-        <div class="card">
-            <div class="card-header">
-                <h5>Data Preview</h5>
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-info bg-gradient text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-table me-2"></i>
+                    Data Preview
+                </h5>
             </div>
             <div class="card-body">
-                {{ tables[0] | safe }}
+                <div class="table-responsive">
+                    {{ tables[0] | safe }}
+                </div>
             </div>
         </div>
     </div>
 </div>
 
-<div class="row mt-4">
+<div class="row">
     <div class="col-12">
-        <div class="card">
-            <div class="card-header">
-                <h5>Historical Analysis</h5>
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-success bg-gradient text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-graph-up me-2"></i>
+                    Historical Analysis
+                </h5>
             </div>
             <div class="card-body">
                 <div class="row">
                     <div class="col-md-6 mb-4">
-                        <h6>Yield Trends Over Time</h6>
-                        <img src="data:image/png;base64,{{ plots.yield_trend }}" class="img-fluid" alt="Yield Trends">
+                        <div class="card h-100 bg-dark bg-opacity-10">
+                            <div class="card-body">
+                                <h6 class="text-center mb-3">
+                                    <i class="bi bi-line-chart me-2"></i>
+                                    Yield Trends Over Time
+                                </h6>
+                                <img src="data:image/png;base64,{{ plots.yield_trend }}" class="img-fluid rounded" alt="Yield Trends">
+                            </div>
+                        </div>
                     </div>
                     <div class="col-md-6 mb-4">
-                        <h6>Rainfall vs Yield Correlation</h6>
-                        <img src="data:image/png;base64,{{ plots.rainfall_correlation }}" class="img-fluid" alt="Rainfall Correlation">
+                        <div class="card h-100 bg-dark bg-opacity-10">
+                            <div class="card-body">
+                                <h6 class="text-center mb-3">
+                                    <i class="bi bi-cloud-rain me-2"></i>
+                                    Rainfall vs Yield Correlation
+                                </h6>
+                                <img src="data:image/png;base64,{{ plots.rainfall_correlation }}" class="img-fluid rounded" alt="Rainfall Correlation">
+                            </div>
+                        </div>
                     </div>
                     <div class="col-md-6 mb-4">
-                        <h6>Crop Yield Comparison</h6>
-                        <img src="data:image/png;base64,{{ plots.crop_comparison }}" class="img-fluid" alt="Crop Comparison">
+                        <div class="card h-100 bg-dark bg-opacity-10">
+                            <div class="card-body">
+                                <h6 class="text-center mb-3">
+                                    <i class="bi bi-bar-chart me-2"></i>
+                                    Crop Yield Comparison
+                                </h6>
+                                <img src="data:image/png;base64,{{ plots.crop_comparison }}" class="img-fluid rounded" alt="Crop Comparison">
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -63,24 +113,30 @@
     </div>
 </div>
 
-<div class="row mt-4">
+<div class="row">
     <div class="col-12">
-        <div class="card">
-            <div class="card-header">
-                <h5>Yield Predictions</h5>
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-warning bg-gradient text-dark">
+                <h5 class="mb-0">
+                    <i class="bi bi-graph-up-arrow me-2"></i>
+                    Yield Predictions
+                </h5>
             </div>
             <div class="card-body">
                 {% for crop, prediction in predictions.items() %}
-                <div class="row mb-4">
-                    <div class="col-12">
-                        <h6>{{ crop }} Yield Predictions</h6>
+                <div class="card mb-4 bg-dark bg-opacity-10">
+                    <div class="card-body">
+                        <h6 class="text-center mb-3">
+                            <i class="bi bi-calendar-check me-2"></i>
+                            {{ crop }} Yield Predictions
+                        </h6>
                         <div class="table-responsive mb-3">
-                            <table class="table table-sm">
-                                <thead>
+                            <table class="table table-sm table-bordered">
+                                <thead class="table-dark">
                                     <tr>
                                         <th>Year</th>
                                         {% for year in prediction.years %}
-                                        <th>{{ year }}</th>
+                                        <th class="text-center">{{ year }}</th>
                                         {% endfor %}
                                     </tr>
                                 </thead>
@@ -88,22 +144,27 @@
                                     <tr>
                                         <td>Predicted Yield</td>
                                         {% for yield_val in prediction.yields %}
-                                        <td>{{ "%.2f"|format(yield_val) }}</td>
+                                        <td class="text-center">{{ "%.2f"|format(yield_val) }}</td>
                                         {% endfor %}
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
-                        <p>
-                            Trend: 
-                            {% if prediction.trend > 0 %}
-                            <span class="text-success">↑ Increasing</span>
-                            {% else %}
-                            <span class="text-danger">↓ Decreasing</span>
-                            {% endif %}
-                            (Confidence: {{ "%.2f"|format(prediction.confidence * 100) }}%)
-                        </p>
-                        <img src="data:image/png;base64,{{ prediction.plot }}" class="img-fluid" alt="{{ crop }} Predictions">
+                        <div class="alert {% if prediction.trend > 0 %}alert-success{% else %}alert-danger{% endif %} d-flex align-items-center">
+                            <i class="bi {% if prediction.trend > 0 %}bi-arrow-up-right{% else %}bi-arrow-down-right{% endif %} me-2"></i>
+                            <div>
+                                Trend: 
+                                <strong>
+                                    {% if prediction.trend > 0 %}
+                                    Increasing
+                                    {% else %}
+                                    Decreasing
+                                    {% endif %}
+                                </strong>
+                                (Confidence: {{ "%.2f"|format(prediction.confidence * 100) }}%)
+                            </div>
+                        </div>
+                        <img src="data:image/png;base64,{{ prediction.plot }}" class="img-fluid rounded" alt="{{ crop }} Predictions">
                     </div>
                 </div>
                 {% endfor %}
@@ -112,9 +173,12 @@
     </div>
 </div>
 
-<div class="row mt-4">
+<div class="row">
     <div class="col-12 text-center">
-        <a href="{{ url_for('index') }}" class="btn btn-primary">Analyze Another Dataset</a>
+        <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg px-4">
+            <i class="bi bi-arrow-repeat me-2"></i>
+            Analyze Another Dataset
+        </a>
     </div>
 </div>
 {% endblock %}
