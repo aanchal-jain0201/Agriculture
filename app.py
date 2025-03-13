@@ -77,6 +77,51 @@ def analyze():
         flash(f"Error analyzing data: {str(e)}", "error")
         return redirect(url_for('index'))
 
+@app.route('/analyze_crop', methods=['POST'])
+def analyze_crop():
+    try:
+        crop_name = request.form.get('crop')
+        if not crop_name:
+            flash("Please select a crop to analyze", "error")
+            return redirect(url_for('index'))
+
+        # Load sample data
+        df = pd.DataFrame(SAMPLE_DATA)
+        df = clean_data(df)
+
+        # Filter data for selected crop
+        crop_df = df[df['Crop'] == crop_name].copy()
+        if len(crop_df) == 0:
+            flash(f"No data available for {crop_name}", "error")
+            return redirect(url_for('index'))
+
+        # Generate plots for specific crop
+        plots = generate_plots(crop_df)
+
+        # Get predictions for specific crop
+        predictions = predict_yield(crop_df)[crop_name]
+
+        # Calculate statistics for specific crop
+        stats = {
+            'total_records': len(crop_df),
+            'avg_yield': crop_df['Yield'].mean().round(2),
+            'max_yield': crop_df['Yield'].max(),
+            'min_yield': crop_df['Yield'].min(),
+            'correlation': crop_df['Rainfall'].corr(crop_df['Yield']).round(2)
+        }
+
+        return render_template('crop_analysis.html',
+                             crop_name=crop_name,
+                             stats=stats,
+                             plots=plots,
+                             predictions=predictions,
+                             tables=[crop_df.sort_values('Year').to_html(classes='table table-striped')])
+
+    except Exception as e:
+        logger.error(f"Error during crop analysis: {str(e)}")
+        flash(f"Error analyzing crop data: {str(e)}", "error")
+        return redirect(url_for('index'))
+
 @app.route('/download_csv')
 def download_csv():
     try:

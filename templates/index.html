@@ -11,38 +11,70 @@
                 </h2>
             </div>
             <div class="card-body p-4">
-                <form action="{{ url_for('analyze') }}" method="post" enctype="multipart/form-data">
-                    <div class="mb-4">
-                        <h5>
-                            <i class="bi bi-cloud-upload me-2"></i>
-                            Upload Your Agricultural Data
-                        </h5>
-                        <p class="text-muted">
-                            Upload a CSV file containing agricultural data with the following columns:
-                        </p>
-                        <div class="bg-dark bg-opacity-10 p-3 rounded mb-3">
-                            <ul class="list-unstyled mb-0">
-                                <li><i class="bi bi-calendar3 me-2"></i>Year</li>
-                                <li><i class="bi bi-flower1 me-2"></i>Crop</li>
-                                <li><i class="bi bi-graph-up me-2"></i>Yield</li>
-                                <li><i class="bi bi-cloud-rain me-2"></i>Rainfall</li>
-                            </ul>
-                        </div>
-                        <div class="input-group">
-                            <input type="file" class="form-control" name="file" accept=".csv">
-                        </div>
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <form action="{{ url_for('analyze') }}" method="post" enctype="multipart/form-data">
+                            <h5>
+                                <i class="bi bi-cloud-upload me-2"></i>
+                                Upload Your Agricultural Data
+                            </h5>
+                            <p class="text-muted">
+                                Upload a CSV file containing agricultural data
+                            </p>
+                            <div class="bg-light p-3 rounded mb-3">
+                                <ul class="list-unstyled mb-0">
+                                    <li><i class="bi bi-calendar3 me-2"></i>Year</li>
+                                    <li><i class="bi bi-flower1 me-2"></i>Crop</li>
+                                    <li><i class="bi bi-graph-up me-2"></i>Yield</li>
+                                    <li><i class="bi bi-cloud-rain me-2"></i>Rainfall</li>
+                                </ul>
+                            </div>
+                            <div class="input-group mb-3">
+                                <input type="file" class="form-control" name="file" accept=".csv">
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary px-4">
+                                    <i class="bi bi-search me-2"></i>
+                                    Analyze All Data
+                                </button>
+                            </div>
+                        </form>
                     </div>
-                    <div class="text-center">
-                        <button type="submit" class="btn btn-primary btn-lg px-4">
-                            <i class="bi bi-search me-2"></i>
-                            Analyze Data
-                        </button>
-                        <a href="{{ url_for('download_csv') }}" class="btn btn-outline-secondary btn-lg px-4 ms-2">
-                            <i class="bi bi-download me-2"></i>
-                            Download Sample
-                        </a>
+                    <div class="col-md-6">
+                        <form action="{{ url_for('analyze_crop') }}" method="post">
+                            <h5>
+                                <i class="bi bi-filter-square me-2"></i>
+                                Analyze Specific Crop
+                            </h5>
+                            <p class="text-muted">
+                                Select a crop type to see detailed analysis
+                            </p>
+                            <div class="mb-3">
+                                <label class="form-label">Select Crop</label>
+                                <select name="crop" class="form-select" required>
+                                    <option value="">Choose a crop...</option>
+                                    <option value="Wheat">Wheat</option>
+                                    <option value="Rice">Rice</option>
+                                    <option value="Corn">Corn</option>
+                                    <option value="Soybeans">Soybeans</option>
+                                    <option value="Cotton">Cotton</option>
+                                </select>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-success px-4">
+                                    <i class="bi bi-pie-chart me-2"></i>
+                                    Analyze Selected Crop
+                                </button>
+                            </div>
+                        </form>
                     </div>
-                </form>
+                </div>
+                <div class="text-center">
+                    <a href="{{ url_for('download_csv') }}" class="btn btn-outline-secondary px-4">
+                        <i class="bi bi-download me-2"></i>
+                        Download Sample Data
+                    </a>
+                </div>
             </div>
         </div>
 
