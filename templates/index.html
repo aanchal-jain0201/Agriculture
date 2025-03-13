@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="text-center">Agricultural Data Analysis</h2>
+            </div>
+            <div class="card-body">
+                <form action="{{ url_for('analyze') }}" method="post" enctype="multipart/form-data">
+                    <div class="mb-4">
+                        <h5>Upload Your Agricultural Data</h5>
+                        <p class="text-muted">
+                            Upload a CSV file containing agricultural data with the following columns:
+                            Year, Crop, Yield, Rainfall
+                        </p>
+                        <input type="file" class="form-control" name="file" accept=".csv">
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary">Analyze Data</button>
+                        <a href="{{ url_for('download_csv') }}" class="btn btn-secondary">Download Sample Data</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h4>About This Tool</h4>
+            </div>
+            <div class="card-body">
+                <p>This agricultural data analysis tool helps you understand:</p>
+                <ul>
+                    <li>Crop yield trends over time</li>
+                    <li>Correlation between rainfall and crop yield</li>
+                    <li>Comparative analysis of different crops</li>
+                    <li>Basic statistical insights</li>
+                </ul>
+                <p>If you don't have data to upload, you can use our sample dataset to explore the features.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">Analysis Results</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Statistical Summary</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">Total Records: {{ stats.total_records }}</li>
+                    <li class="list-group-item">Average Yield: {{ stats.avg_yield }} tons/hectare</li>
+                    <li class="list-group-item">Maximum Yield: {{ stats.max_yield }} tons/hectare</li>
+                    <li class="list-group-item">Minimum Yield: {{ stats.min_yield }} tons/hectare</li>
+                    <li class="list-group-item">Rainfall-Yield Correlation: {{ stats.correlation }}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5>Data Preview</h5>
+            </div>
+            <div class="card-body">
+                {{ tables[0] | safe }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Visualizations</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <h6>Yield Trends Over Time</h6>
+                        <img src="data:image/png;base64,{{ plots.yield_trend }}" class="img-fluid" alt="Yield Trends">
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <h6>Rainfall vs Yield Correlation</h6>
+                        <img src="data:image/png;base64,{{ plots.rainfall_correlation }}" class="img-fluid" alt="Rainfall Correlation">
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <h6>Crop Yield Comparison</h6>
+                        <img src="data:image/png;base64,{{ plots.crop_comparison }}" class="img-fluid" alt="Crop Comparison">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12 text-center">
+        <a href="{{ url_for('index') }}" class="btn btn-primary">Analyze Another Dataset</a>
+    </div>
+</div>
+{% endblock %}
