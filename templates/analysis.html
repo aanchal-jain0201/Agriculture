@@ -41,7 +41,7 @@
     <div class="col-12">
         <div class="card">
             <div class="card-header">
-                <h5>Visualizations</h5>
+                <h5>Historical Analysis</h5>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -58,6 +58,55 @@
                         <img src="data:image/png;base64,{{ plots.crop_comparison }}" class="img-fluid" alt="Crop Comparison">
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Yield Predictions</h5>
+            </div>
+            <div class="card-body">
+                {% for crop, prediction in predictions.items() %}
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h6>{{ crop }} Yield Predictions</h6>
+                        <div class="table-responsive mb-3">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Year</th>
+                                        {% for year in prediction.years %}
+                                        <th>{{ year }}</th>
+                                        {% endfor %}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Predicted Yield</td>
+                                        {% for yield_val in prediction.yields %}
+                                        <td>{{ "%.2f"|format(yield_val) }}</td>
+                                        {% endfor %}
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>
+                            Trend: 
+                            {% if prediction.trend > 0 %}
+                            <span class="text-success">↑ Increasing</span>
+                            {% else %}
+                            <span class="text-danger">↓ Decreasing</span>
+                            {% endif %}
+                            (Confidence: {{ "%.2f"|format(prediction.confidence * 100) }}%)
+                        </p>
+                        <img src="data:image/png;base64,{{ prediction.plot }}" class="img-fluid" alt="{{ crop }} Predictions">
+                    </div>
+                </div>
+                {% endfor %}
             </div>
         </div>
     </div>

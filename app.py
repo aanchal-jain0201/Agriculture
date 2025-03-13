@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from io import BytesIO
 import base64
-from utils import clean_data, generate_plots
+from utils import clean_data, generate_plots, predict_yield
 
 # Configure logging
 logging.basicConfig(level=logging.DEBUG)
@@ -39,13 +39,16 @@ def analyze():
                 df = pd.DataFrame(SAMPLE_DATA)
             else:
                 df = pd.read_csv(file)
-        
+
         # Clean and process the data
         df = clean_data(df)
-        
+
         # Generate plots
         plots = generate_plots(df)
-        
+
+        # Generate predictions
+        predictions = predict_yield(df)
+
         # Basic statistics
         stats = {
             'total_records': len(df),
@@ -54,12 +57,13 @@ def analyze():
             'min_yield': df['Yield'].min(),
             'correlation': df['Rainfall'].corr(df['Yield']).round(2)
         }
-        
+
         return render_template('analysis.html', 
-                             stats=stats,
-                             plots=plots,
-                             tables=[df.head().to_html(classes='table table-striped')])
-    
+                            stats=stats,
+                            plots=plots,
+                            predictions=predictions,
+                            tables=[df.head().to_html(classes='table table-striped')])
+
     except Exception as e:
         logger.error(f"Error during analysis: {str(e)}")
         flash(f"Error analyzing data: {str(e)}", "error")
