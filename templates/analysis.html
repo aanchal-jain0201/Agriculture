@@ -53,9 +53,30 @@
                     <li class="list-group-item">
                         <div class="d-flex justify-content-between align-items-center">
                             <span><i class="bi bi-cloud-rain me-2"></i>Rainfall Correlation</span>
-                            <span class="badge bg-primary rounded-pill" data-bs-toggle="tooltip" title="Strength of rainfall-yield relationship (-1 to +1)">{{ stats.correlation }}</span>
+                            <span class="badge bg-primary rounded-pill" data-bs-toggle="tooltip" 
+                                  title="Value of {{ stats.correlation }} shows a {% if stats.correlation > 0.7 %}strong{% elif stats.correlation > 0.4 %}moderate{% else %}weak{% endif %} relationship between rainfall and crop yield">
+                                {{ stats.correlation }}
+                            </span>
                         </div>
-                        <small class="text-muted">Higher value = stronger rainfall impact</small>
+                        <small class="text-muted">Range: -1 to +1 ({{ stats.correlation }} indicates {% if stats.correlation > 0 %}positive{% else %}negative{% endif %} correlation)</small>
+                        <div class="mt-2">
+                            <small class="d-block text-muted">
+                                <i class="bi bi-info-circle me-1"></i>
+                                {% if stats.correlation > 0.7 %}
+                                    Strong positive correlation: Higher rainfall strongly relates to better yields
+                                {% elif stats.correlation > 0.4 %}
+                                    Moderate correlation: Rainfall has notable impact on yields
+                                {% elif stats.correlation > 0 %}
+                                    Weak correlation: Slight relationship between rainfall and yields
+                                {% elif stats.correlation > -0.4 %}
+                                    Weak negative correlation: Slight inverse relationship
+                                {% elif stats.correlation > -0.7 %}
+                                    Moderate negative correlation: Higher rainfall relates to lower yields
+                                {% else %}
+                                    Strong negative correlation: Higher rainfall strongly relates to lower yields
+                                {% endif %}
+                            </small>
+                        </div>
                     </li>
                 </ul>
             </div>
