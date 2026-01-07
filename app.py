@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from io import BytesIO
 import base64
-from utils import clean_data, generate_plots, predict_yield
+from utils import clean_data, generate_plots, predict_yield, fig_to_base64
 
 # Configure logging
 logging.basicConfig(level=logging.DEBUG)
@@ -14,6 +14,8 @@ logger = logging.getLogger(__name__)
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SESSION_SECRET", "default-secret-key")
+
+
 
 # Sample data structure
 SAMPLE_DATA = {
@@ -31,9 +33,14 @@ SAMPLE_DATA = {
                  850, 1250, 1000, 920, 720]
 }
 
+
 @app.route('/')
 def index():
     return render_template('index.html')
+
+@app.route('/about')
+def about():
+    return render_template('about.html')
 
 @app.route('/analyze', methods=['POST'])
 def analyze():
@@ -86,9 +93,18 @@ def analyze_crop():
             return redirect(url_for('index'))
 
         # Load sample data
-        df = pd.DataFrame(SAMPLE_DATA)
-        df = clean_data(df)
-
+        try:
+            if 'file' not in request.files:
+                # Use sample data if no file is uploaded
+                df = pd.DataFrame(SAMPLE_DATA)
+            else:
+                file = request.files['file']
+                if file.filename == '':
+                    df = pd.DataFrame(SAMPLE_DATA)
+                else:
+                    df = pd.read_csv(file)
+        except Exception as e:
+            print("file error")
         # Filter data for selected crop
         crop_df = df[df['Crop'] == crop_name].copy()
         if len(crop_df) == 0:
@@ -96,8 +112,29 @@ def analyze_crop():
             return redirect(url_for('index'))
 
         # Generate plots for specific crop
-        plots = generate_plots(crop_df)
 
+
+        plots = {}
+        plt.style.use('dark_background')
+        plt.figure(figsize=(10, 6))
+        sns.lineplot(data=df, x='Year', y='Yield')
+        plt.title('Crop Yield Trends Over Time')
+        plt.xlabel('Year')
+        plt.ylabel('Yield (tons/hectare)')
+        plots['yield_trend'] = fig_to_base64()
+        plt.figure(figsize=(10, 6))
+        sns.scatterplot(data=df, x='Rainfall', y='Yield')
+        plt.title('Rainfall vs Yield Correlation')
+        plt.xlabel('Rainfall (mm)')
+        plt.ylabel('Yield (tons/hectare)')
+        plots['rainfall_correlation'] = fig_to_base64()
+        plt.figure(figsize=(10, 6))
+        sns.barplot(data=df, x='Crop', y='Yield')
+        plt.title('Average Yield by Crop Type')
+        plt.xticks(rotation=45)
+        plots['crop_comparison'] = fig_to_base64()
+
+        
         # Get predictions for specific crop
         predictions = predict_yield(crop_df)[crop_name]
 

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-info-square me-2"></i>
+                    About Dataset
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-3">This dataset encompasses agricultural data for multiple crops cultivated across various states in India from the year 1997 till 2020. The dataset provides crucial features related to crop yield prediction, including crop types, crop years, states, areas under cultivation, production quantities, annual rainfall, fertilizer usage, and calculated yields.</p>
+                
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-12">
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-info-square me-2"></i>
+                    Columns Description:
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-3"><b>Crop:</b> The name of the crop cultivated</p>
+                <p class="text-muted mb-3"><b>Crop_Year:</b> The year in which the crop was grown.</p>
+                <p class="text-muted mb-3"><b>State:</b> The Indian state where the crop was cultivated.</p>
+                <p class="text-muted mb-3"><b>Area:</b> The total land area (in hectares) under cultivation for the specific crop.</p>
+                <p class="text-muted mb-3"><b>Production:</b> The quantity of crop production (in metric tons).                </p>
+                <p class="text-muted mb-3"><b>Annual_Rainfall:</b> The annual rainfall received in the crop-growing region (in mm).                </p>
+                <p class="text-muted mb-3"><b>Fertilizer:</b> The total amount of fertilizer used for the crop (in kilograms).                </p>
+                <p class="text-muted mb-3"><b>Yield:</b> The calculated crop yield (production per unit area).                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12">
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-info-square me-2"></i>
+                    Use Cases:
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-3">This comprehensive dataset is valuable for agricultural analysts, researchers, and data scientists interested in crop yield prediction and agricultural analysis. It offers insights into the relationship between various agronomic factors (e.g., rainfall, fertilizer usage) and crop productivity across different states and crop types. Researchers can utilize this data to develop robust machine learning models for crop yield prediction and identify trends in agricultural production.</p>
+                
+            </div>
+        </div>
+    </div>
+    
+</div>
+{% endblock %}

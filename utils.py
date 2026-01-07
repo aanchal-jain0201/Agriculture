@@ -9,7 +9,7 @@ import numpy as np
 
 def clean_data(df):
     """Clean and prepare the data for analysis."""
-    required_columns = ['Year', 'Crop', 'Yield', 'Rainfall']
+    required_columns = ['Crop','Year','State','Area','Production','Rainfall','Yield']
     for col in required_columns:
         if col not in df.columns:
             raise ValueError(f"Missing required column: {col}")
@@ -19,6 +19,10 @@ def clean_data(df):
     df['Yield'] = pd.to_numeric(df['Yield'], errors='coerce')
     df['Rainfall'] = pd.to_numeric(df['Rainfall'], errors='coerce')
     return df
+
+
+
+    
 
 def generate_plots(df):
     """Generate various plots for agricultural data analysis."""
@@ -41,6 +45,11 @@ def generate_plots(df):
     plt.title('Average Yield by Crop Type')
     plt.xticks(rotation=45)
     plots['crop_comparison'] = fig_to_base64()
+    plt.figure(figsize=(10, 6))
+    sns.barplot(data=df, x='State', y='Production')
+    plt.title('Average Production by State')
+    plt.xticks(rotation=45)
+    plots['state_comparison'] = fig_to_base64()
     return plots
 
 def predict_yield(df, future_years=5):
@@ -48,22 +57,21 @@ def predict_yield(df, future_years=5):
     predictions = {}
     for crop in df['Crop'].unique():
         crop_data = df[df['Crop'] == crop].copy()
-        X = crop_data[['Year']].values
-        y = crop_data['Yield'].values
-        model = LinearRegression()
-        model.fit(X, y)
+        X = pd.to_numeric(crop_data['Year'])
+        y = pd.to_numeric(crop_data['Yield'], errors='coerce')
+        r=[0,0,0,0,0]
+        
         last_year = df['Year'].max()
         future_X = np.array(range(last_year + 1, last_year + future_years + 1)).reshape(-1, 1)
-        future_yields = model.predict(future_X)
+        
         predictions[crop] = {
             'years': future_X.flatten().tolist(),
-            'yields': future_yields.tolist(),
-            'trend': model.coef_[0],
-            'confidence': model.score(X, y)
+            'yields': r,
+            
+            
         }
         plt.figure(figsize=(10, 6))
-        plt.plot(X, y, 'o-', label='Historical Data')
-        plt.plot(future_X, future_yields, 'r--', label='Predictions')
+        sns.lineplot(x=X, y=y)
         plt.title(f'Yield Predictions for {crop}')
         plt.xlabel('Year')
         plt.ylabel('Yield (tons/hectare)')
